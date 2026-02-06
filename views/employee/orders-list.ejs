@@ -1,0 +1,53 @@
+<div class="flex gap-6">
+  <%- include('./_sidebar') %>
+    <div class="flex-1">
+      <h2 class="text-xl font-semibold mb-4">Recent Orders</h2>
+
+      <form method="get" action="/employee/orders/search" class="mb-4">
+        <input name="q" placeholder="Search customer" value="<%= typeof query !== 'undefined' ? query : '' %>"
+          class="border rounded px-2 py-1 mr-2" />
+        <button class="bg-blue-600 text-white px-3 py-1 rounded">Search</button>
+        <a href="/employee/orders/search" class="ml-2 text-sm">Clear</a>
+      </form>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+            <tr>
+              <th class="p-4 w-16">#</th>
+              <th class="p-4">Customer</th>
+              <th class="p-4">Items</th>
+              <th class="p-4">Total</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <% orders.forEach((o, index)=> { %>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-4 font-mono text-slate-400">
+                  <%= index + 1 %>
+                </td>
+                <td class="p-4 font-medium text-slate-800">
+                  <%= o.customerName %>
+                </td>
+                <td class="p-4 text-slate-600">
+                  <%= o.items.length %> items
+                </td>
+                <td class="p-4 font-bold text-emerald-600">$<%= o.total.toFixed(2) %>
+                </td>
+                <td class="p-4"><span
+                    class="px-2 py-1 bg-gray-100 rounded text-xs font-semibold uppercase tracking-wide text-gray-600">
+                    <%= o.status %>
+                  </span></td>
+                <td class="p-4">
+                  <a href="/employee/orders/<%= o._id %>"
+                    class="text-blue-600 hover:text-blue-700 font-medium text-xs">View Details</a>
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>

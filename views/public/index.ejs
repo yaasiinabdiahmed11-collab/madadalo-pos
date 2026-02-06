@@ -1,0 +1,40 @@
+<div class="flex-grow flex flex-col justify-center items-center py-12">
+  <div class="w-full max-w-lg bg-white p-8 rounded-2xl shadow-2xl border border-slate-100 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500"></div>
+
+    <div class="text-center mb-10">
+      <div
+        class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-orange-50 text-orange-600 mb-6 border-4 border-white shadow-lg">
+        <i class="fas fa-utensils text-3xl"></i>
+      </div>
+      <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Welcome to Madadalo</h2>
+      <p class="text-slate-500 mt-2 text-lg">Order fresh food from your phone</p>
+    </div>
+
+    <form action="/setname" method="post" class="space-y-6">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-2 uppercase tracking-wider">Your Name</label>
+        <div class="relative">
+          <span class="absolute left-4 top-3.5 text-gray-400"><i class="fas fa-user-circle text-lg"></i></span>
+          <input name="name" placeholder="John Doe"
+            class="w-full pl-12 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-4 focus:ring-orange-100 focus:border-orange-500 outline-none transition-all text-lg bg-gray-50 focus:bg-white"
+            required />
+        </div>
+      </div>
+      <button
+        class="w-full bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-orange-500/40 hover:scale-[1.02] transition-all transform duration-200 text-lg flex items-center justify-center gap-2">
+        Start Ordering <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+      <a href="/menu"
+        class="inline-flex items-center gap-2 text-slate-500 hover:text-orange-600 font-medium transition-colors group">
+        Browse as Guest <i class="fas fa-chevron-right text-xs group-hover:translate-x-1 transition-transform"></i>
+      </a>
+    </div>
+  </div>
+
+  <p class="mt-8 text-slate-400 text-sm">Staff access? <a href="/employee/login"
+      class="text-indigo-500 hover:underline">Login here</a></p>
+</div>

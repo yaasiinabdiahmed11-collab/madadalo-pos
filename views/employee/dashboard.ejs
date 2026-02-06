@@ -1,0 +1,62 @@
+<div class="flex gap-6">
+  <%- include('./_sidebar') %>
+    <div class="flex-1">
+      <h2 class="text-xl font-semibold mb-6 text-slate-800">Employee Dashboard</h2>
+
+      <!-- Hero banner -->
+      <div class="relative bg-emerald-600 rounded-2xl overflow-hidden mb-8 shadow-lg shadow-emerald-100">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-600 to-teal-600 opacity-90"></div>
+        <div class="relative p-8 text-white">
+          <h3 class="text-3xl font-bold mb-2">Welcome back, <%= currentUser ? currentUser.name : 'Employee' %>!</h3>
+          <p class="text-emerald-100 max-w-xl">Ready to serve customers? Access the menu, take orders, and manage your
+            workflow efficiently.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="/employee/orders/new"
+              class="bg-white text-emerald-700 px-5 py-2.5 rounded-lg font-semibold shadow-sm hover:shadow-md transition-all hover:bg-emerald-50">New
+              Order</a>
+            <a href="/employee/menu"
+              class="bg-emerald-700/50 hover:bg-emerald-700 border border-emerald-400/30 text-white px-5 py-2.5 rounded-lg font-semibold transition-all">View
+              Menu</a>
+          </div>
+        </div>
+        <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10">
+          <i class="fas fa-utensils text-9xl"></i>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="/employee/orders/new"
+          class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100">
+          <div
+            class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-plus text-xl"></i>
+          </div>
+          <h4 class="font-semibold text-slate-800">New Order</h4>
+          <p class="text-sm text-slate-500 mt-1">Start a new customer order</p>
+        </a>
+
+        <a href="/employee/menu"
+          class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100">
+          <div
+            class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-book-open text-xl"></i>
+          </div>
+          <h4 class="font-semibold text-slate-800">Browse Menu</h4>
+          <p class="text-sm text-slate-500 mt-1">Check availability and prices</p>
+        </a>
+
+        <a href="/employee/orders"
+          class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all border border-slate-100">
+          <div
+            class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 mb-4 group-hover:scale-110 transition-transform">
+            <i class="fas fa-history text-xl"></i>
+          </div>
+          <h4 class="font-semibold text-slate-800">Order History</h4>
+          <p class="text-sm text-slate-500 mt-1">View past transactions</p>
+        </a>
+
+        <!-- Cart removed from dashboard -->
+      </div>
+    </div>
+</div>

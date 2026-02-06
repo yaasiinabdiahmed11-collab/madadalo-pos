@@ -1,0 +1,70 @@
+<div class="flex gap-6">
+  <%- include('./_sidebar') %>
+    <div class="flex-1">
+      <h2 class="text-xl font-semibold mb-4">New Order</h2>
+      <div class="bg-white p-4 rounded shadow max-w-2xl relative">
+        <!-- Toast Notification -->
+        <div id="toast"
+          class="hidden absolute top-4 right-4 bg-emerald-600 text-white px-4 py-2 rounded shadow-lg flex items-center gap-2 transform transition-all duration-300 z-50">
+          <i class="fas fa-check-circle"></i>
+          <span>Item added to cart!</span>
+        </div>
+        <script>
+          if (new URLSearchParams(window.location.search).get('added')) {
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            setTimeout(() => { t.classList.add('opacity-0'); setTimeout(() => t.remove(), 300); }, 3000);
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        </script>
+        <form method="post" action="/employee/checkout">
+          <label class="block mb-2">Customer Name</label>
+          <input name="customerName" value="<%= customerName || '' %>" class="w-full border rounded px-3 py-2 mb-4" />
+
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-sm">Add items to the cart below and then place the order from the cart.</div>
+            <div><a href="/employee/cart" class="text-sm text-amber-600">View Cart (<%= cartCount || 0 %>)</a></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <% menus.forEach(m=> { %>
+              <div class="p-3 border rounded">
+                <div class="font-semibold">
+                  <%= m.name %> <span class="text-sm text-gray-600">$<%= m.price %></span>
+                </div>
+                <form method="post" action="/employee/cart/add" class="mt-2 flex items-center gap-2">
+                  <input type="number" name="qty" value="1" min="1" class="w-20 border rounded px-2 py-1" />
+                  <input type="hidden" name="id" value="<%= m._id %>" />
+                  <input type="hidden" name="customerName" class="hidden-customer-name"
+                    value="<%= customerName || '' %>" />
+                  <button class="bg-amber-600 text-white px-3 py-1 rounded text-sm">Add to cart</button>
+                </form>
+              </div>
+              <% }) %>
+          </div>
+
+          <script>
+            // Sync main customer name input with all hidden inputs in add-to-cart forms
+            const mainInput = document.querySelector('input[name="customerName"]');
+            const hiddenInputs = document.querySelectorAll('.hidden-customer-name');
+
+            if (mainInput) {
+              const syncName = () => {
+                const val = mainInput.value;
+                hiddenInputs.forEach(h => h.value = val);
+              };
+              mainInput.addEventListener('input', syncName);
+              // Run once on load to ensure sync
+              syncName();
+            }
+          </script>
+
+          <div class="mt-4"><button class="bg-green-600 text-white px-4 py-2 rounded">Place Order (From Cart)</button>
+            <button type="button" onclick="history.back()"
+              class="ml-2 text-sm text-slate-500 hover:text-slate-800">Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+</div>

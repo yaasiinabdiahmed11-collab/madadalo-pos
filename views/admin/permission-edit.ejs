@@ -1,0 +1,16 @@
+<h2 class="text-lg font-semibold mb-3"><%= permission ? 'Edit Permission' : 'Create Permission' %></h2>
+<form method="post" action="<%= permission ? '/admin/permissions/' + permission._id + '/edit' : '/admin/permissions/create' %>">
+  <div class="mb-2"><label class="block text-xs">Name</label><input name="name" value="<%= permission ? permission.name : '' %>" class="w-48 border px-2 py-1 text-xs" /></div>
+  <div class="mb-2">
+    <label class="block text-xs">Menu (optional)</label>
+    <select name="menuId" class="w-48 border px-2 py-1 text-xs">
+      <% (menuOptions || []).forEach(opt => { %>
+        <option value="<%= opt.value %>" <%= permission && permission.menuId === opt.value ? 'selected' : '' %>><%= opt.label %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="flex gap-2">
+    <button class="bg-blue-600 text-white px-3 py-1 text-xs rounded">Save</button>
+    <a href="/admin/permissions" class="px-3 py-1 text-xs rounded border inline-block text-center text-gray-700 bg-gray-100 hover:bg-gray-200">Back</a>
+  </div>
+</form>

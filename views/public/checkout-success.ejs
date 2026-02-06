@@ -1,0 +1,41 @@
+<div class="max-w-md mx-auto mt-10">
+  <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 relative">
+    <div class="h-2 bg-gradient-to-r from-emerald-400 to-teal-500 w-full absolute top-0"></div>
+    <div class="p-8 text-center">
+      <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-check text-4xl text-emerald-600"></i>
+      </div>
+
+      <h2 class="text-2xl font-bold text-slate-800 mb-2">Order Received!</h2>
+      <p class="text-slate-500 mb-6 leading-relaxed">
+        Thank you, <span class="font-semibold text-slate-800">
+          <%= currentUser ? currentUser.name : (customer ? customer.name : 'Guest' ) %>
+        </span>.
+        Your order <span class="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">#<%= orderId %>
+            </span> has been placed successfully.
+      </p>
+
+      <div class="bg-slate-50 rounded-xl p-5 mb-6 border border-slate-100">
+        <p class="text-sm text-slate-400 font-medium uppercase tracking-wide mb-1">Total Amount</p>
+        <p class="text-3xl font-bold text-slate-800">$<%= total.toFixed(2) %>
+        </p>
+      </div>
+
+      <div class="bg-amber-50 rounded-xl p-5 mb-8 border border-amber-100 text-left">
+        <h4 class="font-bold text-amber-800 mb-2 flex items-center gap-2">
+          <i class="fas fa-mobile-alt"></i> Payment Instruction
+        </h4>
+        <p class="text-amber-700 text-sm mb-3">Dial the following code to complete your payment:</p>
+        <div
+          class="bg-white border border-amber-200 rounded-lg p-3 text-center font-mono font-bold text-lg text-amber-600 select-all cursor-pointer hover:bg-amber-50 transition-colors">
+          *712*611093034*<%= total.toFixed(2) %>#
+        </div>
+      </div>
+
+      <a href="/"
+        class="block w-full bg-slate-900 text-white font-medium py-3 rounded-xl hover:bg-slate-800 transition-colors shadow-lg hover:shadow-xl">
+        Return to Home
+      </a>
+    </div>
+  </div>
+</div>

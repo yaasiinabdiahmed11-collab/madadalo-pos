@@ -1,0 +1,49 @@
+<div class="flex items-center gap-4 mb-6">
+  <button onclick="history.back()"
+    class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-sm border border-slate-100 text-slate-500 hover:text-indigo-600 hover:border-indigo-200 transition-all group">
+    <i class="fas fa-arrow-left group-hover:-translate-x-0.5 transition-transform"></i>
+  </button>
+  <h2 class="text-2xl font-bold text-slate-800">Payments</h2>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+      <tr>
+        <th class="p-4 w-16">#</th>
+        <th class="p-4">Customer</th>
+        <th class="p-4">Total</th>
+        <th class="p-4">Paid</th>
+        <th class="p-4">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      <% orders.forEach((o, index)=> { %>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="p-4 font-mono text-slate-400">
+            <%= index + 1 %>
+          </td>
+          <td class="p-4 font-medium text-slate-800">
+            <%= o.customerName %>
+          </td>
+          <td class="p-4 font-bold text-emerald-600">$<%= o.total.toFixed(2) %>
+          </td>
+          <td class="p-4">
+            <% if (o.paid) { %>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Paid</span>
+              <% } else { %>
+                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-1 rounded">Unpaid</span>
+                <% } %>
+          </td>
+          <td class="p-4">
+            <form method="post" action="/admin/payments/<%= o._id %>/toggle">
+              <button
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors <%= o.paid ? 'bg-orange-100 text-orange-700 hover:bg-orange-200' : 'bg-green-100 text-green-700 hover:bg-green-200' %>">
+                <%= o.paid ? 'Mark Unpaid' : 'Mark Paid' %>
+              </button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+    </tbody>
+  </table>
+</div>

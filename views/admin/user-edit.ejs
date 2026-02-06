@@ -1,0 +1,11 @@
+<h2 class="text-lg font-semibold mb-3"><%= user ? 'Edit User' : 'Create User' %></h2>
+<form method="post" action="<%= user ? '/admin/users/' + user._id + '/edit' : '/admin/users/create' %>">
+  <div class="mb-2"><label class="block text-xs">Name</label><input name="name" value="<%= user ? user.name : '' %>" class="w-48 border px-2 py-1 text-xs" /></div>
+  <div class="mb-2"><label class="block text-xs">Email</label><input name="email" value="<%= user ? user.email : '' %>" class="w-48 border px-2 py-1 text-xs" /></div>
+  <div class="mb-2"><label class="block text-xs">Password</label><input name="password" type="password" class="w-48 border px-2 py-1 text-xs" /></div>
+  <div class="mb-2"><label class="block text-xs">Role</label><select name="roleId" class="w-48 border px-2 py-1 text-xs"><% roles.forEach(r => { %><option value="<%= r._id %>" <%= user && String(user.roleId) === String(r._id) ? 'selected' : '' %>><%= r.name %></option><% }) %></select></div>
+  <div class="flex gap-2">
+    <button class="bg-blue-600 text-white px-3 py-1 text-xs rounded">Save</button>
+    <a href="/admin/users" class="px-3 py-1 text-xs rounded border inline-block text-center text-gray-700 bg-gray-100 hover:bg-gray-200">Back</a>
+  </div>
+</form>

@@ -1,0 +1,16 @@
+{
+  "watch": ["routes", "views", "app.js"],
+  "ignore": [
+    "public/*",
+    "node_modules/*",
+    ".git/*",
+    "**/*.tmp",
+    "**/*~",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/*.swp",
+    "**/OneDrive*/**"
+  ],
+  "ext": "js,ejs,css",
+  "delay": "250ms"
+}

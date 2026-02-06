@@ -1,0 +1,5 @@
+<div class="bg-white p-6 rounded shadow max-w-md mx-auto">
+  <h2 class="text-xl font-semibold mb-3">Order Created</h2>
+  <p>Order for <strong><%= order.customerName %></strong> created with <strong><%= order.items.length %></strong> items. Total: <strong>$<%= order.total.toFixed(2) %></strong></p>
+  <a href="/admin/orders/recent" class="mt-4 inline-block text-blue-600">View Recent Orders</a>
+</div>

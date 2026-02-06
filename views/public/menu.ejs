@@ -1,0 +1,101 @@
+<div class="flex items-center justify-between mb-8 relative">
+  <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+    <span class="bg-orange-100 text-orange-600 p-2 rounded-lg text-xl"><i class="fas fa-hamburger"></i></span>
+    Our Menu
+  </h2>
+  <div class="tex-sm text-slate-500"><i class="fas fa-check-circle text-green-500 mr-1"></i> Ready to order</div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="hidden absolute top-0 right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transform transition-all duration-500 z-50 hover:scale-105 cursor-default border border-slate-700">
+    <i class="fas fa-check-circle text-emerald-400 text-xl"></i>
+    <span class="font-medium">Item added to cart!</span>
+  </div>
+  <script>
+    if (new URLSearchParams(window.location.search).get('added')) {
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      setTimeout(() => {
+        t.classList.add('opacity-0', '-translate-y-4');
+        setTimeout(() => t.remove(), 500);
+      }, 3000);
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  </script>
+</div>
+
+<% if (typeof publicCartCount !=='undefined' && publicCartCount> 0) { %>
+  <div
+    class="mb-8 p-4 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-between shadow-sm animate-in fade-in slide-in-from-top-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
+        <i class="fas fa-shopping-basket"></i>
+      </div>
+      <div>
+        <div class="font-bold text-slate-800">You have <%= publicCartCount %> items pending</div>
+        <div class="text-xs text-slate-500">Ready to checkout?</div>
+      </div>
+    </div>
+    <a href="/cart"
+      class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-indigo-700 transition-colors shadow-md">
+      View Cart <i class="fas fa-arrow-right ml-1"></i>
+    </a>
+  </div>
+  <% } %>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <% menus.forEach(m=> { %>
+        <div
+          class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col h-full hover:-translate-y-1">
+          <div class="relative h-48 bg-gray-100 overflow-hidden">
+            <% if (m.imageUrl) { %>
+              <img src="<%= m.imageUrl %>"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                alt="<%= m.name %>" />
+              <% } else { %>
+                <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 bg-slate-50">
+                  <i class="fas fa-image text-3xl mb-2"></i>
+                  <span class="text-xs font-medium">No Image</span>
+                </div>
+                <% } %>
+                  <% if (!m.available) { %>
+                    <div class="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center">
+                      <span
+                        class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Sold
+                        Out</span>
+                    </div>
+                    <% } %>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-bold text-lg text-slate-800 leading-tight group-hover:text-orange-600 transition-colors">
+                <%= m.name %>
+              </h3>
+              <span
+                class="bg-green-50 text-green-700 font-bold text-sm px-2.5 py-1 rounded-lg border border-green-100">$<%=
+                  m.price %></span>
+            </div>
+
+            <p class="text-sm text-slate-500 mb-4 line-clamp-2">
+              <%= m.category || 'Delicious item' %>
+            </p>
+
+            <form action="/cart/add" method="post"
+              class="mt-auto pt-4 border-t border-slate-50 flex items-center gap-3">
+              <input type="hidden" name="id" value="<%= m._id %>" />
+              <div class="relative w-20">
+                <input name="qty" type="number" min="1" value="1"
+                  class="w-full border border-gray-200 rounded-lg px-2 py-2 text-center text-sm font-semibold focus:ring-2 focus:ring-orange-500 outline-none"
+                  <%=!m.available ? 'disabled' : '' %> />
+              </div>
+              <button
+                class="flex-1 bg-slate-900 text-white py-2 rounded-lg font-medium text-sm shadow hover:bg-orange-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                <%=!m.available ? 'disabled' : '' %>>
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </form>
+          </div>
+        </div>
+        <% }) %>
+    </div>

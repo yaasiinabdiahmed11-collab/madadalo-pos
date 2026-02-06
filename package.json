@@ -1,0 +1,32 @@
+{
+  "name": "madadalo-pos",
+  "version": "0.1.0",
+  "description": "Simple POS system (madadalo) - Node/Express/MongoDB/EJS/Tailwind",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js",
+    "tailwind:build": "npx tailwindcss -i ./src/styles.css -o ./public/css/styles.css --minify"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "autoprefixer": "^10.4.14",
+    "bcrypt": "^5.1.0",
+    "connect-mongo": "^4.6.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.17.4",
+    "mongodb": "^4.12.1",
+    "multer": "^1.4.4"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22",
+    "pm2": "^6.0.14",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.7"
+  }
+}

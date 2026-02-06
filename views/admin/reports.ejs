@@ -1,0 +1,64 @@
+<div class="flex items-center gap-4 mb-6">
+  <button onclick="history.back()"
+    class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-sm border border-slate-100 text-slate-500 hover:text-indigo-600 hover:border-indigo-200 transition-all group">
+    <i class="fas fa-arrow-left group-hover:-translate-x-0.5 transition-transform"></i>
+  </button>
+  <h2 class="text-2xl font-bold text-slate-800">Reports</h2>
+</div>
+<div class="grid grid-cols-2 gap-4">
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="font-semibold">Today's</h3>
+    <div>Payments: <strong>
+        <%= paymentsToday %>
+      </strong></div>
+    <div>Sales: <strong>$<%= salesToday.toFixed(2) %></strong></div>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="font-semibold">This Month</h3>
+    <div>Payments: <strong>
+        <%= paymentsMonth %>
+      </strong></div>
+    <div>Sales: <strong>$<%= salesMonth.toFixed(2) %></strong></div>
+  </div>
+  <div class="bg-white p-4 rounded shadow col-span-2">
+    <h3 class="font-semibold">Top Item</h3>
+    <% if (topItem) { %>
+      <div>
+        <%= topItem.name %> — <%= topItem.qty %> sold
+      </div>
+      <% } else { %>
+        <div>None yet</div>
+        <% } %>
+  </div>
+  <div class="bg-white p-4 rounded shadow col-span-2">
+    <h3 class="font-semibold">Sales (last 14 days)</h3>
+    <canvas id="salesChart" width="600" height="200"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  (function () {
+    try {
+      const labels = <% - JSON.stringify(days.map(d => (new Date(d)).toLocaleDateString())) %> || [];
+      const data = <% - JSON.stringify(salesByDay) %> || [];
+      const canvas = document.getElementById('salesChart');
+      if (!canvas) return;
+      if (typeof Chart === 'undefined') {
+        console.warn('Chart.js not loaded');
+        return;
+      }
+      // Chart.js accepts the canvas element or the 2D context
+      new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{ label: 'Sales', data: data, borderColor: 'rgb(75, 192, 192)', tension: 0.2 }]
+        },
+        options: {}
+      });
+    } catch (e) {
+      console.error('Error rendering sales chart', e);
+    }
+  })();
+</script>

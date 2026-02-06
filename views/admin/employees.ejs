@@ -1,0 +1,18 @@
+<h2 class="text-xl font-semibold mb-4">Employees</h2>
+<div class="bg-white p-4 rounded shadow mb-4">
+  <form method="post" action="/admin/employees/add" class="grid grid-cols-3 gap-2">
+    <input name="name" placeholder="Name" class="border rounded px-2 py-1" required />
+    <input name="email" placeholder="Email" type="email" class="border rounded px-2 py-1" required />
+    <input name="password" placeholder="Password" type="password" class="border rounded px-2 py-1" required />
+    <div class="col-span-3"><button class="bg-green-600 text-white px-3 py-1 rounded">Create Employee</button></div>
+  </form>
+</div>
+
+<table class="w-full bg-white rounded shadow">
+  <thead><tr><th class="p-3">Name</th><th>Email</th><th>Active</th></tr></thead>
+  <tbody>
+    <% employees.forEach(e => { %>
+      <tr class="border-t"><td class="p-3"><%= e.name %></td><td><%= e.email %></td><td><%= e.active ? 'Yes' : 'No' %></td></tr>
+    <% }) %>
+  </tbody>
+</table>

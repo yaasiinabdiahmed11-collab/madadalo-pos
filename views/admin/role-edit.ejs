@@ -1,0 +1,13 @@
+<h2 class="text-lg font-semibold mb-3"><%= role ? 'Edit Role' : 'Create Role' %></h2>
+<form method="post" action="<%= role ? '/admin/roles/' + role._id + '/edit' : '/admin/roles/create' %>">
+  <div class="mb-2"><label class="block text-xs">Name</label><input name="name" value="<%= role ? role.name : '' %>" class="w-48 border px-2 py-1 text-xs" /></div>
+  <div class="mb-2"><label class="block text-xs">Permissions</label>
+    <% allPermissions.forEach(p => { %>
+      <label class="mr-2"><input type="checkbox" name="permissions" value="<%= p.name %>" <%= role && (role.permissions || []).includes(p.name) ? 'checked' : '' %> /> <span class="text-xs"><%= p.name %></span></label>
+    <% }) %>
+  </div>
+  <div class="flex gap-2">
+    <button class="bg-blue-600 text-white px-3 py-1 text-xs rounded">Save</button>
+    <a href="/admin/roles" class="px-3 py-1 text-xs rounded border inline-block text-center text-gray-700 bg-gray-100 hover:bg-gray-200">Back</a>
+  </div>
+</form>

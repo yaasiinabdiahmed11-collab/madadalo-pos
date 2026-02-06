@@ -1,0 +1,132 @@
+<div class="max-w-2xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-4">
+      <a href="/menu"
+        class="w-10 h-10 bg-white rounded-full shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-100 transition-all">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <h2 class="text-2xl font-bold text-slate-800">Your Cart</h2>
+    </div>
+    <div class="flex items-center gap-3">
+      <% if (items.length> 0) { %>
+        <form action="/cart/clear" method="post"
+          onsubmit="return confirm('Are you sure you want to clear your cart?');">
+          <button
+            class="text-xs font-bold text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+            <i class="fas fa-trash-alt"></i> Clear
+          </button>
+        </form>
+        <% } %>
+          <% if (currentUser || customer) { %>
+            <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+              <i class="fas fa-user mr-1"></i>
+              <%= currentUser ? currentUser.name : customer.name %>
+            </span>
+            <% } %>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+    <% if (items.length===0) { %>
+      <div class="p-12 text-center">
+        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+          <i class="fas fa-shopping-basket text-2xl"></i>
+        </div>
+        <h3 class="text-lg font-medium text-slate-900 mb-1">Your cart is empty</h3>
+        <p class="text-slate-500 mb-6">Looks like you haven't added anything yet.</p>
+        <a href="/"
+          class="inline-flex items-center justify-center px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors">
+          Browse Menu
+        </a>
+      </div>
+      <% } else { %>
+        <ul class="divide-y divide-slate-100">
+          <% items.forEach(i=> { %>
+            <li class="flex items-center justify-between p-6 hover:bg-slate-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-500 font-bold text-lg">
+                  <%= i.qty %>x
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-800">
+                    <%= i.name %>
+                  </h4>
+                  <p class="text-sm text-slate-500">Item Price: $<%= (i.price || 0).toFixed(2) %>
+                  </p>
+                </div>
+              </div>
+              <div class="font-bold text-slate-800 text-lg">
+                $<%= (i.qty * (i.price || 0)).toFixed(2) %>
+              </div>
+            </li>
+            <% }) %>
+        </ul>
+        <div class="bg-indigo-50 p-6 border-t border-indigo-100">
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-indigo-800 font-medium">Total Amount</span>
+            <span class="text-3xl font-bold text-indigo-900">$<%= items.reduce((acc, i)=> acc + (i.qty * i.price),
+                0).toFixed(2) %></span>
+          </div>
+
+          <button onclick="document.getElementById('paymentModal').classList.remove('hidden')"
+            class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:translate-y-[-1px] transition-all">
+            Secure Checkout
+          </button>
+        </div>
+        <% } %>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform transition-all scale-100 animate-in fade-in zoom-in duration-200">
+      <div class="bg-indigo-50 p-6 border-b border-indigo-100 flex justify-between items-center">
+        <h3 class="font-bold text-lg text-indigo-900">Select Payment Method</h3>
+        <button onclick="document.getElementById('paymentModal').classList.add('hidden')"
+          class="text-indigo-400 hover:text-indigo-700 transition-colors">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <label class="block mb-4 cursor-pointer group">
+          <input type="radio" name="method" checked class="peer sr-only" />
+          <div
+            class="border-2 border-indigo-500 bg-indigo-50 rounded-xl p-4 flex items-center gap-4 transition-all ring-2 ring-indigo-200 ring-offset-2 shadow-sm">
+            <div
+              class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-xl shadow-inner">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div>
+              <div class="font-bold text-indigo-900">Mobile Money (USSD)</div>
+              <div class="text-sm text-indigo-700">Pay instant via phone</div>
+            </div>
+            <i class="fas fa-check-circle text-indigo-600 text-xl ml-auto"></i>
+          </div>
+        </label>
+
+        <div class="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-100 animate-pulse">
+          <p class="text-amber-800 text-sm font-bold mb-2 flex items-center gap-2">
+            <i class="fas fa-info-circle"></i> Dial to Pay:
+          </p>
+          <div
+            class="font-mono text-center text-lg font-bold text-slate-800 bg-white rounded border border-amber-200 p-3 select-all shadow-sm">
+            *712*611093034*<%= items.reduce((acc, i)=> acc + (i.qty * i.price), 0).toFixed(2) %>#
+          </div>
+          <p class="text-xs text-amber-700 mt-2 text-center font-medium">Once paid, click confirm below.</p>
+        </div>
+
+        <form method="post" action="/checkout">
+          <button
+            class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white py-3.5 rounded-xl font-bold text-lg shadow-lg hover:shadow-emerald-500/30 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2">
+            <span>Confirm Payment Sent</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
